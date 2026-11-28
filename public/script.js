@@ -15,4 +15,15 @@ navigation.querySelectorAll('a').forEach((link) => {
   });
 });
 
+document.querySelectorAll('.filter').forEach((button) => {
+  button.addEventListener('click', () => {
+    document.querySelector('.filter.active')?.classList.remove('active');
+    button.classList.add('active');
+    const selected = button.dataset.filter;
+    document.querySelectorAll('.product-card').forEach((card) => {
+      card.hidden = selected !== 'all' && card.dataset.category !== selected;
+    });
+  });
+});
+
 document.querySelector('#year').textContent = new Date().getFullYear();
